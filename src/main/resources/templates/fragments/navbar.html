@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/dashboard">
+            <i class="bi bi-shop"></i> Sabor Gourmet
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">
+                        <i class="bi bi-house-door"></i> Inicio
+                    </a>
+                </li>
+
+                <!-- Menú para MOZO y ADMIN -->
+                <li class="nav-item" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+                    <a class="nav-link" href="/clientes">
+                        <i class="bi bi-people"></i> Clientes
+                    </a>
+                </li>
+                <li class="nav-item" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+                    <a class="nav-link" href="/mesas">
+                        <i class="bi bi-grid-3x3"></i> Mesas
+                    </a>
+                </li>
+
+                <!-- Menú para MOZO, ADMIN -->
+                <li class="nav-item" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+                    <a class="nav-link" href="/platos">
+                        <i class="bi bi-egg-fried"></i> Platos
+                    </a>
+                </li>
+
+                <!-- Menú para MOZO, COCINERO, ADMIN -->
+                <li class="nav-item dropdown" sec:authorize="hasAnyRole('MOZO', 'COCINERO', 'ADMIN')">
+                    <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown"
+                       data-bs-toggle="dropdown">
+                        <i class="bi bi-clipboard-check"></i> Pedidos
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/pedidos">Todos los Pedidos</a></li>
+                        <li><a class="dropdown-item" href="/pedidos/nuevo">Nuevo Pedido</a></li>
+                        <li sec:authorize="hasAnyRole('COCINERO', 'ADMIN')">
+                            <a class="dropdown-item" href="/pedidos/cocina">Vista Cocina</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Menú ADMIN -->
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" href="/usuarios">
+                        <i class="bi bi-person-gear"></i> Usuarios
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown"
+                       data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i>
+                        <span sec:authentication="name">Usuario</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                                <span class="dropdown-item-text">
+                                    Rol: <span sec:authentication="authorities"></span>
+                                </span>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit" class="dropdown-item">
+                                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

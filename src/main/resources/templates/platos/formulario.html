@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-4 content-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">
+                        <i class="bi bi-egg-fried"></i>
+                        <span th:text="${plato.idPlato != null} ? 'Editar Plato' : 'Nuevo Plato'"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/platos/guardar}" th:object="${plato}" method="post">
+                        <input type="hidden" th:field="*{idPlato}">
+
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="nombre" class="form-label">Nombre del Plato *</label>
+                                <input type="text" class="form-control" id="nombre" th:field="*{nombre}"
+                                       maxlength="100" required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label for="tipo" class="form-label">Tipo *</label>
+                                <select class="form-select" id="tipo" th:field="*{tipo}" required>
+                                    <option th:each="t : ${tipos}"
+                                            th:value="${t.name()}"
+                                            th:text="${t.name()}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="precio" class="form-label">Precio (S/) *</label>
+                                <input type="number" class="form-control" id="precio" th:field="*{precio}"
+                                       step="0.01" min="0" required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label for="estado" class="form-label">Estado *</label>
+                                <select class="form-select" id="estado" th:field="*{estado}" required>
+                                    <option th:value="true">Activo</option>
+                                    <option th:value="false">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" th:field="*{descripcion}"
+                                      rows="3" maxlength="500"></textarea>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/platos" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-save"></i> Guardar Plato
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

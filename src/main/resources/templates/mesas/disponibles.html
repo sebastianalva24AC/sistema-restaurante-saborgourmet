@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-4 content-wrapper">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2><i class="bi bi-check-circle"></i> Mesas Disponibles</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="/mesas" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Ver Todas
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-3" th:each="mesa : ${mesas}">
+            <div class="card border-success h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-grid-3x3" style="font-size: 3rem; color: #198754;"></i>
+                    <h4 class="card-title mt-3" th:text="'Mesa ' + ${mesa.numero}"></h4>
+                    <p class="card-text">
+                        <i class="bi bi-people-fill"></i>
+                        Capacidad: <strong th:text="${mesa.capacidad}"></strong> personas
+                    </p>
+                    <span class="badge bg-success mb-3">
+                            <i class="bi bi-check-circle"></i> Disponible
+                        </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12" th:if="${#lists.isEmpty(mesas)}">
+            <div class="alert alert-warning text-center">
+                <i class="bi bi-exclamation-triangle"></i>
+                No hay mesas disponibles en este momento
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

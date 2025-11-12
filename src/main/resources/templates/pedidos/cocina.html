@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}">
+    <meta http-equiv="refresh" content="30">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container-fluid mt-4 content-wrapper">
+    <div class="row mb-3">
+        <div class="col-12 text-center">
+            <h1><i class="bi bi-fire"></i> VISTA DE COCINA</h1>
+            <p class="lead text-muted">Actualización automática cada 30 segundos</p>
+        </div>
+    </div>
+
+    <!-- Pedidos Pendientes -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="text-warning">
+                <i class="bi bi-clock-history"></i> Pedidos Pendientes
+            </h3>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3" th:each="pedido : ${pedidosPendientes}">
+            <div class="card border-warning h-100">
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">
+                        <i class="bi bi-receipt"></i> Pedido #<span th:text="${pedido.idPedido}"></span>
+                    </h4>
+                    <small>Mesa <span th:text="${pedido.mesa.numero}"></span></small>
+                </div>
+                <div class="card-body">
+                    <p><strong>Hora:</strong> <span th:text="${#temporals.format(pedido.fechaHora, 'HH:mm')}"></span></p>
+                    <hr>
+                    <h5>Platos:</h5>
+                    <ul class="list-unstyled">
+                        <li th:each="detalle : ${pedido.detalles}">
+                            <i class="bi bi-check-circle"></i>
+                            <strong th:text="${detalle.cantidad}"></strong> x
+                            <span th:text="${detalle.plato.nombre}"></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/pedidos/cambiar-estado/{id}/EN_PREPARACION(id=${pedido.idPedido})}"
+                       class="btn btn-info w-100">
+                        <i class="bi bi-hourglass-split"></i> Iniciar Preparación
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" th:if="${#lists.isEmpty(pedidosPendientes)}">
+            <div class="alert alert-secondary text-center">
+                <i class="bi bi-check-all"></i> No hay pedidos pendientes
+            </div>
+        </div>
+    </div>
+
+    <!-- Pedidos en Preparación -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="text-info">
+                <i class="bi bi-hourglass-split"></i> En Preparación
+            </h3>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3" th:each="pedido : ${pedidosPreparacion}">
+            <div class="card border-info h-100">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-receipt"></i> Pedido #<span th:text="${pedido.idPedido}"></span>
+                    </h4>
+                    <small>Mesa <span th:text="${pedido.mesa.numero}"></span></small>
+                </div>
+                <div class="card-body">
+                    <p><strong>Hora:</strong> <span th:text="${#temporals.format(pedido.fechaHora, 'HH:mm')}"></span></p>
+                    <hr>
+                    <h5>Platos:</h5>
+                    <ul class="list-unstyled">
+                        <li th:each="detalle : ${pedido.detalles}">
+                            <i class="bi bi-check-circle"></i>
+                            <strong th:text="${detalle.cantidad}"></strong> x
+                            <span th:text="${detalle.plato.nombre}"></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/pedidos/cambiar-estado/{id}/SERVIDO(id=${pedido.idPedido})}"
+                       class="btn btn-success w-100">
+                        <i class="bi bi-check2-circle"></i> Marcar como Servido
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" th:if="${#lists.isEmpty(pedidosPreparacion)}">
+            <div class="alert alert-secondary text-center">
+                <i class="bi bi-check-all"></i> No hay pedidos en preparación
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

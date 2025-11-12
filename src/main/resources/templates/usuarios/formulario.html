@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-4 content-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-plus"></i>
+                        <span th:text="${usuario.idUsuario != null} ? 'Editar Usuario' : 'Nuevo Usuario'"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+                        <input type="hidden" th:field="*{idUsuario}">
+
+                        <div class="mb-3">
+                            <label for="nombreUsuario" class="form-label">Nombre de Usuario *</label>
+                            <input type="text" class="form-control" id="nombreUsuario" th:field="*{nombreUsuario}"
+                                   maxlength="50" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contrasena" class="form-label">
+                                Contraseña <span th:if="${usuario.idUsuario != null}">(dejar en blanco para no cambiar)</span>
+                                <span th:unless="${usuario.idUsuario != null}">*</span>
+                            </label>
+                            <input type="password" class="form-control" id="contrasena" th:field="*{contrasena}"
+                                   th:required="${usuario.idUsuario == null}">
+                            <div class="form-text">Mínimo 6 caracteres</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rol" class="form-label">Rol *</label>
+                            <select class="form-select" id="rol" th:field="*{rol}" required>
+                                <option th:each="r : ${roles}"
+                                        th:value="${r.name()}"
+                                        th:text="${r.name()}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="estado" class="form-label">Estado *</label>
+                            <select class="form-select" id="estado" th:field="*{estado}" required>
+                                <option th:value="true">Activo</option>
+                                <option th:value="false">Inactivo</option>
+                            </select>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/usuarios" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Guardar Usuario
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

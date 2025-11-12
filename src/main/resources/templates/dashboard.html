@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-4 content-wrapper">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">
+                        <i class="bi bi-house-door"></i> Bienvenido al Sistema
+                    </h2>
+                    <p class="lead">
+                        Hola <strong sec:authentication="name"></strong>,
+                        tu rol es: <span class="badge bg-primary" sec:authentication="authorities"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjetas de acceso rápido -->
+    <div class="row mt-4">
+        <!-- Clientes -->
+        <div class="col-md-4 mb-3" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+            <div class="card h-100 border-primary">
+                <div class="card-body text-center">
+                    <i class="bi bi-people" style="font-size: 3rem; color: #0d6efd;"></i>
+                    <h5 class="card-title mt-3">Clientes</h5>
+                    <p class="card-text">Gestionar clientes del restaurante</p>
+                    <a href="/clientes" class="btn btn-primary">
+                        <i class="bi bi-arrow-right"></i> Ir a Clientes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesas -->
+        <div class="col-md-4 mb-3" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <i class="bi bi-grid-3x3" style="font-size: 3rem; color: #198754;"></i>
+                    <h5 class="card-title mt-3">Mesas</h5>
+                    <p class="card-text">Control de disponibilidad de mesas</p>
+                    <a href="/mesas" class="btn btn-success">
+                        <i class="bi bi-arrow-right"></i> Ir a Mesas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platos -->
+        <div class="col-md-4 mb-3" sec:authorize="hasAnyRole('MOZO', 'ADMIN')">
+            <div class="card h-100 border-warning">
+                <div class="card-body text-center">
+                    <i class="bi bi-egg-fried" style="font-size: 3rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3">Platos</h5>
+                    <p class="card-text">Menú y catálogo de platos</p>
+                    <a href="/platos" class="btn btn-warning">
+                        <i class="bi bi-arrow-right"></i> Ir a Platos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pedidos -->
+        <div class="col-md-4 mb-3" sec:authorize="hasAnyRole('MOZO', 'COCINERO', 'ADMIN')">
+            <div class="card h-100 border-danger">
+                <div class="card-body text-center">
+                    <i class="bi bi-clipboard-check" style="font-size: 3rem; color: #dc3545;"></i>
+                    <h5 class="card-title mt-3">Pedidos</h5>
+                    <p class="card-text">Gestión de pedidos y órdenes</p>
+                    <a href="/pedidos" class="btn btn-danger">
+                        <i class="bi bi-arrow-right"></i> Ir a Pedidos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cocina -->
+        <div class="col-md-4 mb-3" sec:authorize="hasAnyRole('COCINERO', 'ADMIN')">
+            <div class="card h-100 border-info">
+                <div class="card-body text-center">
+                    <i class="bi bi-fire" style="font-size: 3rem; color: #0dcaf0;"></i>
+                    <h5 class="card-title mt-3">Vista Cocina</h5>
+                    <p class="card-text">Pedidos pendientes y en preparación</p>
+                    <a href="/pedidos/cocina" class="btn btn-info">
+                        <i class="bi bi-arrow-right"></i> Ir a Cocina
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usuarios -->
+        <div class="col-md-4 mb-3" sec:authorize="hasRole('ADMIN')">
+            <div class="card h-100 border-secondary">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-gear" style="font-size: 3rem; color: #6c757d;"></i>
+                    <h5 class="card-title mt-3">Usuarios</h5>
+                    <p class="card-text">Administración de usuarios</p>
+                    <a href="/usuarios" class="btn btn-secondary">
+                        <i class="bi bi-arrow-right"></i> Ir a Usuarios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

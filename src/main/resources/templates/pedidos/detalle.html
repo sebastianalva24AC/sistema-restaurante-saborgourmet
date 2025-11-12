@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-4 content-wrapper">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2><i class="bi bi-receipt"></i> Detalle del Pedido #<span th:text="${pedido.idPedido}"></span></h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="/pedidos" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    <div th:if="${mensaje}" th:class="'alert alert-' + ${tipo} + ' alert-dismissible fade show'" role="alert">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Información del Pedido -->
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Mesa:</strong> Mesa <span th:text="${pedido.mesa.numero}"></span></p>
+                    <p><strong>Capacidad:</strong> <span th:text="${pedido.mesa.capacidad}"></span> personas</p>
+                    <p>
+                        <strong>Cliente:</strong>
+                        <span th:if="${pedido.cliente != null}"
+                              th:text="${pedido.cliente.nombres} + ' ' + ${pedido.cliente.apellidos}">
+                            </span>
+                        <span th:unless="${pedido.cliente != null}" class="text-muted">Sin cliente asignado</span>
+                    </p>
+                    <p><strong>Fecha:</strong> <span th:text="${#temporals.format(pedido.fechaHora, 'dd/MM/yyyy HH:mm')}"></span></p>
+                    <p>
+                        <strong>Estado:</strong>
+                        <span th:if="${pedido.estado.name() == 'PENDIENTE'}" class="badge bg-warning">Pendiente</span>
+                        <span th:if="${pedido.estado.name() == 'EN_PREPARACION'}" class="badge bg-info">En Preparación</span>
+                        <span th:if="${pedido.estado.name() == 'SERVIDO'}" class="badge bg-primary">Servido</span>
+                        <span th:if="${pedido.estado.name() == 'CERRADO'}" class="badge bg-success">Cerrado</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agregar Plato -->
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Agregar Plato</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/pedidos/agregar-detalle/{id}(id=${pedido.idPedido})}" method="post">
+                        <div class="mb-3">
+                            <label for="idPlato" class="form-label">Plato</label>
+                            <select class="form-select" id="idPlato" name="idPlato" required>
+                                <option value="">Seleccione un plato</option>
+                                <option th:each="plato : ${platos}"
+                                        th:value="${plato.idPlato}"
+                                        th:text="${plato.nombre} + ' - S/ ' + ${#numbers.formatDecimal(plato.precio, 1, 2)}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cantidad" class="form-label">Cantidad</label>
+                            <input type="number" class="form-control" id="cantidad" name="cantidad"
+                                   min="1" value="1" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-circle"></i> Agregar al Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalles del Pedido -->
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0"><i class="bi bi-list-ul"></i> Detalles del Pedido</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Plato</th>
+                        <th>Precio Unit.</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="detalle : ${pedido.detalles}">
+                        <td th:text="${detalle.plato.nombre}"></td>
+                        <td>S/ <span th:text="${#numbers.formatDecimal(detalle.plato.precio, 1, 2)}"></span></td>
+                        <td th:text="${detalle.cantidad}"></td>
+                        <td>
+                            <strong>S/ <span th:text="${#numbers.formatDecimal(detalle.subtotal, 1, 2)}"></span></strong>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(pedido.detalles)}">
+                        <td colspan="4" class="text-center text-muted">
+                            <i class="bi bi-inbox"></i> No hay platos agregados al pedido
+                        </td>
+                    </tr>
+                    </tbody>
+                    <tfoot th:if="${!#lists.isEmpty(pedido.detalles)}">
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>TOTAL:</strong></td>
+                        <td>
+                            <h4 class="mb-0 text-success">
+                                S/ <span th:text="${#numbers.formatDecimal(total, 1, 2)}"></span>
+                            </h4>
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>
